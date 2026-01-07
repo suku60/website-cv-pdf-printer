@@ -118,7 +118,13 @@ function App() {
   return (
     <div className="app">
       {/* ================= FORM ================= */}
-      <div className="form">
+      <div className="form">                        
+
+        <button className="download" onClick={downloadPDF}>
+          Download PDF
+        </button>
+
+
         <div className={`form-container personal ${visibleSections.personal ? 'visible' : ''}`} id='personal'
 
         >
@@ -172,7 +178,7 @@ function App() {
             onClick={() => { setSectionVisibility('skills', !visibleSections.skills) }}>Skills</h2>
 
           {resume.skills.map((skill, index) => (
-            <div key={index} className="row">
+            <div key={index} className="skill-block">
               <input
                 value={skill}
                 onChange={e => {
@@ -187,7 +193,7 @@ function App() {
                   setResume({ ...resume, skills: updated })
                 }}
               >
-                ✕
+
               </button>
             </div>
           ))}
@@ -228,7 +234,7 @@ function App() {
                 }}
               />
 
-              <div className="row">
+              <div className="date-block">
                 <input
                   placeholder="Start"
                   value={exp.startDate}
@@ -300,7 +306,7 @@ function App() {
           <h2 onClick={() => { setSectionVisibility('education', !visibleSections.education) }}>Education</h2>
 
           {resume.education.map((edu, index) => (
-            <div key={index} className="block">
+            <div key={index} className="input-block exp-block">
               <input
                 placeholder="Institution"
                 value={edu.institution}
@@ -321,7 +327,7 @@ function App() {
                 }}
               />
 
-              <div className="row">
+              <div className="date-block">
                 <input
                   placeholder="Start"
                   value={edu.startDate}
@@ -344,12 +350,13 @@ function App() {
               </div>
 
               <button
+                className='delete'
                 onClick={() => {
                   const updated = resume.education.filter((_, i) => i !== index)
                   setResume({ ...resume, education: updated })
                 }}
               >
-                Delete education
+                Delete
               </button>
             </div>
           ))}
@@ -374,10 +381,6 @@ function App() {
             Add Education
           </button>
         </div>
-
-        <button className="download" onClick={downloadPDF}>
-          Download PDF
-        </button>
 
       </div>
 

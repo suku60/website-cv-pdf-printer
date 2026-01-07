@@ -2,6 +2,7 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 }
 
 button {}
@@ -74,10 +75,12 @@ button.delete:hover {
   color: #f6953b;
 }
 
-#root .app .form .form-container input {
+#root .app .form textarea,
+#root .app .form input {
   padding: 6px 8px;
   border-radius: 4px;
   border: none;
+  font-size: 14px;
 }
 
 #root .app .form .form-container .input-block {
@@ -93,6 +96,7 @@ button.delete:hover {
   padding: 8px;
   transition: background-color .2s;
 }
+
 #root .app .form .form-container .input-block.exp-block textarea {
   width: 100%;
   resize: vertical;
@@ -108,8 +112,52 @@ button.delete:hover {
   margin-block-start: 8px;
 }
 
-#root .form .form-container h2:hover {
-  transition: .2s;
+#root .app .form .form-container .input-block .date-block {
+  display: flex;
+  gap: 1rem;
+}
+
+#root .app .form .form-container .input-block .date-block input {
+  width: 80px;
+}
+
+#root .app .form .form-container .skill-block {
+  display: flex;
+  gap: 8px;
+}
+
+#root .app .form .form-container .skill-block input {
+  height: 32px;
+}
+
+#root .app .form .form-container .skill-block button {
+  height: 32px;
+  width: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  position: relative;
+}
+
+#root .app .form .form-container .skill-block button:after,
+#root .app .form .form-container .skill-block button:before {
+  content: "";
+  width: calc(100% - 14px);
+  height: 1px;
+  background-color: white;
+  transform: rotate(45deg);
+  position: absolute;
+}
+
+#root .app .form .form-container .skill-block button:after {
+
+  transform: rotate(-45deg);
+}
+
+#root .app .preview {
+  position: sticky;
+  top: 0;
 }
 
 .cv {
